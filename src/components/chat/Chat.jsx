@@ -2,7 +2,13 @@ import React from "react";
 import "./styles.css";
 import MessageArea from "./MessageArea";
 import MessageContainer from "./MessageContainer";
-import moment from "moment";
+
+function formatDateDDMMYY(date) {
+  const d = date.getDate().toString().padStart(2, "0");
+  const m = (date.getMonth() + 1).toString().padStart(2, "0");
+  const y = date.getFullYear().toString().slice(-2);
+  return `${d}-${m}-${y}`;
+}
 
 export default function Chat() {
   return (
@@ -12,7 +18,7 @@ export default function Chat() {
           <i className="fa sNamefa-comment-alt"></i> Chat!
         </div>
         <div className="msger-header-options">
-          <span>{moment().format("DD-MM-YY")}</span>
+          <span>{formatDateDDMMYY(new Date())}</span>
         </div>
       </header>
       <MessageContainer />

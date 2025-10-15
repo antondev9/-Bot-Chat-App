@@ -1,4 +1,13 @@
-import moment from "moment";
+function formatTime() {
+  try {
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    const date = new Date();
+    const h = String(date.getHours()).padStart(2, "0");
+    const m = String(date.getMinutes()).padStart(2, "0");
+    return `${h}:${m}`;
+  }
+}
 
 const INITIAL_STATE = {
   messages: [],
@@ -25,7 +34,7 @@ export const ChatReducer = (previousState = INITIAL_STATE, action) => {
       let newChat = {
         id: generateId(),
         content: previousState.inputMessage,
-        date: moment().format("LT"),
+        date: formatTime(),
         showOptions: false,
       };
       Chat.push(newChat);

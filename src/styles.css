@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;1,100&display=swap");
 * {
   box-sizing: border-box;
   font-family: "Montserrat", sans-serif;
@@ -9,5 +8,21 @@
   justify-content: center;
   align-items: center;
   flex-direction: column;
+}
+
+/* Lightweight CSS spinner to avoid heavy spinner libraries */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #ddd;
+  border-top-color: #2c7eb4;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
