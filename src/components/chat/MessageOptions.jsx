@@ -1,69 +1,46 @@
 import React from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import Popover from "@material-ui/core/Popover";
-import Typography from "@material-ui/core/Typography";
-import { FaEllipsisH } from "react-icons/fa";
+// Lightweight icon replacement to avoid react-icons dependency
+function EllipsisIcon(props) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <circle cx="2" cy="8" r="1.5" />
+      <circle cx="8" cy="8" r="1.5" />
+      <circle cx="14" cy="8" r="1.5" />
+    </svg>
+  );
+}
 import store from "../../redux/store";
 import { DeleteMessage } from "../../redux/chat/actions";
 
-const useStyles = makeStyles((theme) => ({
-  typography: {
-    padding: theme.spacing(2),
-  },
-}));
-
 export default function MessageOptions(props) {
-  const classes = useStyles();
-  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [open, setOpen] = React.useState(false);
 
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const open = Boolean(anchorEl);
-  const id = open ? "simple-popover" : undefined;
-
-  const showContent = (id) => {
-    return (
-      <div>
-        <h6
-          className="text-option"
-          onClick={(event) => {
-            event.preventDefault();
-            store.dispatch(DeleteMessage(id));
-          }}
-        >
-          Delete
-        </h6>
-      </div>
-    );
-  };
+  const toggle = () => setOpen((v) => !v);
 
   return (
-    <div>
-      <FaEllipsisH onClick={handleClick} />
-      <Popover
-        id={id}
-        open={open}
-        anchorEl={anchorEl}
-        onClose={handleClose}
-        anchorOrigin={{
-          vertical: "top",
-          horizontal: "left",
-        }}
-        transformOrigin={{
-          vertical: "bottom",
-          horizontal: "right",
-        }}
-      >
-        <Typography className={classes.typography}>
-          {showContent(props.id)}
-        </Typography>
-      </Popover>
+    <div className="options">
+      <EllipsisIcon onClick={toggle} style={{ cursor: "pointer" }} />
+      {open && (
+        <div className="options-menu" onMouseLeave={() => setOpen(false)}>
+          <button
+            className="options-item"
+            onClick={(event) => {
+              event.preventDefault();
+              store.dispatch(DeleteMessage(props.id));
+              setOpen(false);
+            }}
+          >
+            Delete
+          </button>
+        </div>
+      )}
     </div>
   );
 }

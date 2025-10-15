@@ -1,19 +1,19 @@
 import React from "react";
 import ReactDOM from "react-dom";
+import App from "./App";
 import store from "./redux/store";
 
-import App from "./App";
-
 const rootElement = document.getElementById("root");
-const render = () => {
+
+function render() {
   ReactDOM.render(
     <React.StrictMode>
       <App />
     </React.StrictMode>,
     rootElement
   );
-};
+}
 
-store.subscribe(render);
-
+// Render once, then re-render only on store changes
 render();
+store.subscribe(render);
